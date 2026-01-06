@@ -9,6 +9,7 @@ import { Download, AlertCircle, FileVideo, Clock, CheckCircle2, XCircle, Search,
 import { motion, AnimatePresence } from "framer-motion";
 import { useToast } from "@/hooks/use-toast";
 import { formatDistanceToNow } from "date-fns";
+import { cn } from "@/lib/utils";
 
 export default function Home() {
   const [url, setUrl] = useState("");
