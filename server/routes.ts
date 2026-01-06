@@ -69,13 +69,12 @@ async function startDownload(id: number, url: string) {
       "--no-playlist",
       "--newline",
       "--progress",
-      "--referer", url,
-      "--add-header", "Referer:https://sd4u.net/",
-      "--add-header", "Origin:https://sd4u.net/",
-      "--user-agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+      "--referer", "https://www.google.com/",
+      "--user-agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36",
       "--geo-bypass",
       "--no-check-certificates",
       "--prefer-free-formats",
+      "--extractor-args", "youtube:player_client=android",
       url
     ]);
 
