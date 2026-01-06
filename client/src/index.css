@@ -103,10 +103,12 @@
     background: conic-gradient(
       from 0deg,
       transparent,
-      hsla(var(--primary), 0.3),
-      transparent 20%
+      #3b82f6,
+      transparent 15%,
+      #8b5cf6,
+      transparent 30%
     );
-    animation: neon-rotate 4s linear infinite;
+    animation: neon-rotate 2.5s linear infinite;
     pointer-events: none;
     z-index: -1;
   }
@@ -117,19 +119,31 @@
   }
 
   .btn-3d {
-    background: linear-gradient(135deg, hsla(var(--primary), 0.8), hsla(var(--secondary), 0.8));
-    border: none;
+    background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+    border: 1px solid rgba(255, 255, 255, 0.4);
     color: white;
+    font-weight: 900;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
     box-shadow: 
-      0 4px 0 hsla(var(--primary), 1),
-      0 8px 15px rgba(0, 0, 0, 0.1);
-    transition: all 0.1s ease;
+      0 6px 0 #1d4ed8,
+      0 12px 25px rgba(59, 130, 246, 0.5);
+    transition: all 0.1s cubic-bezier(0.4, 0, 0.2, 1);
     transform: translateY(0);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .btn-3d:hover {
+    transform: translateY(-2px);
+    box-shadow: 
+      0 8px 0 #1d4ed8,
+      0 15px 30px rgba(59, 130, 246, 0.6);
+    filter: brightness(1.1);
   }
 
   .btn-3d:active {
     transform: translateY(4px);
-    box-shadow: 0 0 0 hsla(var(--primary), 1);
+    box-shadow: 0 0 0 #1d4ed8;
   }
 
   .text-glow {

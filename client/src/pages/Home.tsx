@@ -98,7 +98,7 @@ export default function Home() {
                 <CyberButton 
                   type="submit" 
                   size="lg" 
-                  className="btn-3d w-full sm:w-auto min-w-[140px]"
+                  className="btn-3d w-full sm:w-auto min-w-[140px] text-white font-black drop-shadow-md"
                   isLoading={isPending}
                   disabled={!url}
                 >
