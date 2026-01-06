@@ -77,7 +77,7 @@ export default function Home() {
         
         {/* Input Section */}
         <section className="max-w-3xl mx-auto">
-          <CyberCard className="bg-black/40 backdrop-blur-md">
+          <div className="glass-3d neon-glow-move p-8">
             <div className="space-y-6">
               <div className="flex items-center gap-2 text-primary font-mono text-sm mb-2">
                 <Terminal className="w-4 h-4" />
@@ -92,12 +92,13 @@ export default function Home() {
                     onChange={(e) => setUrl(e.target.value)}
                     disabled={isPending}
                     autoComplete="off"
+                    className="bg-white/50 border-white/20"
                   />
                 </div>
                 <CyberButton 
                   type="submit" 
                   size="lg" 
-                  className="w-full sm:w-auto min-w-[140px]"
+                  className="btn-3d w-full sm:w-auto min-w-[140px]"
                   isLoading={isPending}
                   disabled={!url}
                 >
@@ -112,7 +113,7 @@ export default function Home() {
                 <span className="hidden sm:inline">Encrypting request...</span>
               </div>
             </div>
-          </CyberCard>
+          </div>
         </section>
 
         {/* Downloads List */}

@@ -70,6 +70,68 @@
 }
 
 @layer utilities {
+  .glass-3d {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 
+      0 8px 32px 0 rgba(31, 38, 135, 0.1),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.2),
+      0 1px 2px rgba(0, 0, 0, 0.05);
+    border-radius: 20px;
+    transform: perspective(1000px) rotateX(2deg);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .glass-3d:hover {
+    transform: perspective(1000px) rotateX(0deg) translateY(-2px);
+    box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.15);
+  }
+
+  .neon-glow-move {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .neon-glow-move::after {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(
+      from 0deg,
+      transparent,
+      hsla(var(--primary), 0.3),
+      transparent 20%
+    );
+    animation: neon-rotate 4s linear infinite;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  @keyframes neon-rotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  .btn-3d {
+    background: linear-gradient(135deg, hsla(var(--primary), 0.8), hsla(var(--secondary), 0.8));
+    border: none;
+    color: white;
+    box-shadow: 
+      0 4px 0 hsla(var(--primary), 1),
+      0 8px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.1s ease;
+    transform: translateY(0);
+  }
+
+  .btn-3d:active {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 hsla(var(--primary), 1);
+  }
+
   .text-glow {
     text-shadow: 0 0 10px hsla(var(--primary), 0.2);
   }
